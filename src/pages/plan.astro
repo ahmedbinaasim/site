@@ -1,0 +1,41 @@
+---
+import ModuleEntry from '../components/ModuleEntry.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { SITE_TITLE } from '../consts';
+import { CAPSTONE, MODULES, NOW, STEPS } from '../data/plan';
+import Base from '../layouts/Base.astro';
+
+const total = Object.keys(MODULES).length;
+const done = Object.values(MODULES).filter((m) => m.done).length;
+---
+
+<Base
+	title={`Plan | ${SITE_TITLE}`}
+	description="The twenty modules and capstone Ahmed Bin Asim is working through, what counts as done, and where he is now."
+>
+	<PageHeader title="The plan" />
+
+	<p>
+		Twenty modules and a capstone, ordered by what each one depends on. There are no dates. I leave
+		a module only when its definition of done is true, and a watched course ticks nothing.
+	</p>
+	<p class="mt-8">
+		Done so far: {done} of {total}. {NOW.bandit}
+	</p>
+
+	<ol class="mt-8">
+		{STEPS.map((numbers, i) => (
+			<li class="pb-8">
+				<SectionHeading id={`step-${i + 1}`}>Step {i + 1}</SectionHeading>
+				{numbers.map((n) => (
+					<ModuleEntry label={`Module ${n}`} module={MODULES[n]} current={n === NOW.module} />
+				))}
+			</li>
+		))}
+		<li>
+			<SectionHeading id="end">The end</SectionHeading>
+			<ModuleEntry label="Capstone" module={CAPSTONE} />
+		</li>
+	</ol>
+</Base>

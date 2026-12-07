@@ -1,0 +1,53 @@
+---
+import { NOW, type Module } from '../data/plan';
+
+interface Props {
+	label: string;
+	module: Module;
+	current?: boolean;
+}
+
+const { label, module, current = false } = Astro.props;
+const status = module.done ? 'done' : current ? 'in progress' : '';
+---
+
+<details class="group" open={current}>
+	<summary class="cursor-pointer marker:text-muted">
+		<span class="font-semibold">{label}: {module.title}</span>
+		{status && (
+			<span class="ml-2 inline-block -rotate-1 bg-tape px-2 font-display text-xl leading-6 text-tape-ink">
+				{status}
+			</span>
+		)}
+	</summary>
+
+	<div class="pb-8 pl-5">
+		{current && module.subtopics && (
+			<>
+				<p class="text-muted">Subtopics</p>
+				<ol class="mb-8 list-decimal pl-6">
+					{module.subtopics.map((topic, i) => (
+						<li
+							class:list={[i + 1 < NOW.subtopic && 'text-muted line-through']}
+							aria-current={i + 1 === NOW.subtopic ? 'step' : undefined}
+						>
+							{topic}
+							{i + 1 === NOW.subtopic && (
+								<span class="ml-2 font-display text-2xl font-semibold text-link">I'm here</span>
+							)}
+						</li>
+					))}
+				</ol>
+			</>
+		)}
+		<p class="text-muted">Done when</p>
+		<ul>
+			{module.doneWhen.map((item) => (
+				<li class="flex gap-3">
+					<span aria-hidden="true">{module.done ? '☑' : '☐'}</span>
+					<span>{item}</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</details>

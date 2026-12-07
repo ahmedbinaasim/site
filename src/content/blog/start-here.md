@@ -2,7 +2,10 @@
 title: 'Start here'
 description: 'Who I am, what I am building, and what to expect from this diary.'
 pubDate: '2026-11-07'
+updatedDate: '2026-12-07'
 ---
+
+*Update, 7 December: I'm no longer following the mcp-audit plan described below. See [A new plan](/blog/a-new-plan/).*
 
 I'm Ahmed Bin Asim. I'm a fullstack engineer in Pakistan, working hours that overlap with US timezones, and I'm becoming an AI agent security practitioner. "Becoming" is the accurate word. I'm at the start, and this diary is where I keep the record in public.
 

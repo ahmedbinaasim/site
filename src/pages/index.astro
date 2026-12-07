@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import EntryList from '../components/EntryList.astro';
 import PencilDivider from '../components/PencilDivider.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import { MODULES, NOW } from '../data/plan';
 import Base from '../layouts/Base.astro';
 import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
 
@@ -32,12 +33,11 @@ const link = 'text-link hand-underline motion-safe:transition-[background-size] 
 	<section aria-labelledby="now" class="mt-8">
 		<SectionHeading id="now">What I'm doing now</SectionHeading>
 		<p>
-			I'm about to start <strong class="font-semibold">mcp-audit</strong>, an open-source static
-			analyzer for MCP servers. It will check for tool-description injection, over-broad
-			permissions, missing authentication and unsafe command execution. Work starts on November 9,
-			2026 and the first release is targeted for December 27, 2026. It is not released yet.
+			Working through <a href="/plan" class={link}>a course of twenty modules and a capstone</a>.
+			I'm on Module {NOW.module}, {MODULES[NOW.module].title.toLowerCase().replace('linux', 'Linux')},
+			at subtopic {NOW.module}.{NOW.subtopic}. {NOW.bandit}
 		</p>
-		<p class="mt-8">A build log goes out every Friday.</p>
+		<p class="mt-8">A log goes out every Friday.</p>
 	</section>
 
 	<section aria-labelledby="latest" class="mt-16">
