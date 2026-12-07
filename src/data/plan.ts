@@ -4,13 +4,15 @@
 export const NOW = {
 	module: 1,
 	subtopic: 2,
-	bandit: 'I am about halfway through OverTheWire Bandit.',
+	bandit: 'I have finished OverTheWire Bandit.',
 };
 
 export interface Module {
 	title: string;
 	doneWhen: string[];
 	done?: boolean;
+	/** Positions in `doneWhen` (from 0) that are already true. */
+	met?: number[];
 	subtopics?: string[];
 }
 
@@ -32,6 +34,7 @@ export const MODULES: Record<number, Module> = {
 			'A fresh server hardened from memory, each change justified',
 			'Lab rebuilds from my script',
 		],
+		met: [0],
 	},
 	2: {
 		title: 'Programming for security',

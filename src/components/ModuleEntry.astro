@@ -42,9 +42,10 @@ const status = module.done ? 'done' : current ? 'in progress' : '';
 		)}
 		<p class="text-muted">Done when</p>
 		<ul>
-			{module.doneWhen.map((item) => (
+			{module.doneWhen.map((item, i) => (
 				<li class="flex gap-3">
-					<span aria-hidden="true">{module.done ? '☑' : '☐'}</span>
+					<span aria-hidden="true">{module.done || module.met?.includes(i) ? '☑' : '☐'}</span>
+					<span class="sr-only">{module.done || module.met?.includes(i) ? 'Done:' : 'Not yet:'}</span>
 					<span>{item}</span>
 				</li>
 			))}
